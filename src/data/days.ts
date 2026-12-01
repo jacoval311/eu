@@ -16,23 +16,26 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 1,
     dateLabel: "1 de diciembre",
-    title: "Arranca diciembre",
-    teaser: "Una nota para empezar el mes.",
+    title: "El primer sobre de diciembre",
+    teaser: "Bienvenida a estos 24 días hasta Navidad.",
     theme: "letter",
     sealIcon: "quill",
     letter: {
       language: "es",
       languageLabel: "Español",
-      salutation: "Hola Eu,",
+      salutation: "Hola, Eu,",
       paragraphs: [
-        "Hoy empieza diciembre y, como estamos un poco lejos, armé este espacio para acompañarte un rato cada día hasta Navidad.",
-        "Lo dejé configurado con la hora de Chicago, así que cada medianoche se te va a desbloquear algo nuevo por aquí: alguna nota, una canción, una foto o cualquier cosa que se me ocurra mandarte básicamente.",
-        "Me alegra poder compartir estos días contigo así sea por pantalla. Ojalá te guste el detalle.",
-        "Un abrazo,",
+        "Hoy arranca diciembre y quería inaugurarlo dejándote este pequeño rincón armado especialmente para ti. La idea es sencilla: que de aquí al 24 tengas veinticuatro pausas bonitas en medio de tus días, sin afán y a tu ritmo.",
+        "Detrás de cada sobre fui guardando notas, música que me recuerda a ti, algunas fotos y un par de retos pensados para sacarte una sonrisa. Todo está sincronizado con la hora de Chicago, así que cada medianoche se va a desbloquear algo nuevo por acá.",
+        "Me hace mucha ilusión compartir este mes contigo y acompañarte un ratito cada día. Bienvenida a tu calendario.",
       ],
-      signature: "Con cariño: Jacobo",
+      highlightedPhrase: {
+        original: "Veinticuatro sobres, un detalle por día hasta Navidad.",
+        meaning: "Veinticuatro sobres, un detalle por día hasta Navidad.",
+      },
+      signature: "Con mucho cariño, Jacobo",
       postscript:
-        "P.D. Cada día a la medianoche de Chicago se abrirá un nuevo sobre.",
+        "P.D. Cada medianoche de Chicago se abre el siguiente sobre.",
     },
   },
   {
