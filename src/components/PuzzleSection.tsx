@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Eye, RotateCcw, Shuffle, Sparkles, Trophy } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  CheckCircle2,
+  Eye,
+  Puzzle,
+  RotateCcw,
+  Shuffle,
+  Trophy,
+  X,
+} from "lucide-react";
 import type { PuzzleContent } from "@/types/advent";
 
 interface PuzzleSectionProps {
@@ -28,7 +36,6 @@ function generateFallbackArtworkUrl(): string {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, 360, 360);
 
-  // Moon
   ctx.fillStyle = "#f2d8a7";
   ctx.beginPath();
   ctx.arc(275, 76, 32, 0, Math.PI * 2);
@@ -38,7 +45,6 @@ function generateFallbackArtworkUrl(): string {
   ctx.arc(288, 70, 26, 0, Math.PI * 2);
   ctx.fill();
 
-  // Stars
   const stars = [
     [62, 54, 2.5],
     [135, 36, 2],
@@ -54,7 +60,6 @@ function generateFallbackArtworkUrl(): string {
     ctx.fill();
   }
 
-  // Mountains
   ctx.fillStyle = "#29463b";
   ctx.beginPath();
   ctx.moveTo(0, 245);
@@ -77,16 +82,6 @@ function generateFallbackArtworkUrl(): string {
   ctx.lineTo(360, 360);
   ctx.lineTo(0, 360);
   ctx.closePath();
-  ctx.fill();
-
-  // Warm lantern glow in center bottom
-  ctx.fillStyle = "rgba(217, 176, 108, 0.28)";
-  ctx.beginPath();
-  ctx.arc(180, 295, 26, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#f2d8a7";
-  ctx.beginPath();
-  ctx.arc(180, 295, 8, 0, Math.PI * 2);
   ctx.fill();
 
   return canvas.toDataURL("image/png");
@@ -113,6 +108,7 @@ export function PuzzleSection({
   dayNumber,
   isPreviewMode,
 }: PuzzleSectionProps) {
+  const [puzzleOpen, setPuzzleOpen] = useState(false);
   const [tiles, setTiles] = useState<number[]>([3, 1, 7, 0, 5, 2, 8, 4, 6]);
   const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
   const [moves, setMoves] = useState(0);
@@ -155,6 +151,19 @@ export function PuzzleSection({
     }
     setTiles(createScrambledTiles());
   }, []);
+
+  // Close puzzle pop-up on Escape (stop propagation so DayModal stays open underneath)
+  useEffect(() => {
+    if (!puzzleOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        setPuzzleOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKey, true);
+    return () => window.removeEventListener("keydown", handleKey, true);
+  }, [puzzleOpen]);
 
   const usingFallbackPuzzle = !customPuzzleSrc || puzzleImgFailed;
   const activePuzzleBg = usingFallbackPuzzle ? fallbackUrl : customPuzzleSrc;
@@ -207,155 +216,245 @@ export function PuzzleSection({
   const paddedDay = String(dayNumber).padStart(2, "0");
 
   return (
-    <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[1.05fr_1fr]">
-      <article className="parchment-surface relative overflow-hidden rounded-2xl border border-gold-deep/35 p-5 text-ink shadow-xl">
-        <p className="font-serif text-xl font-semibold italic text-burgundy">
+    <>
+      {/* Full-width parchment letter card with clear CTA to open the puzzle pop-up */}
+      <article className="parchment-surface relative overflow-hidden rounded-2xl border border-gold-deep/35 p-5 text-ink shadow-xl sm:px-7 sm:py-6">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-2.5 top-2.5 h-5 w-5 border-l border-t border-gold-deep/40"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2.5 top-2.5 h-5 w-5 border-r border-t border-gold-deep/40"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2.5 left-2.5 h-5 w-5 border-b border-l border-gold-deep/40"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-2.5 right-2.5 h-5 w-5 border-b border-r border-gold-deep/40"
+        />
+
+        <p className="font-serif text-xl font-semibold italic text-burgundy sm:text-[23px]">
           {puzzle.salutation}
         </p>
 
-        <div className="mt-2.5 space-y-2 font-serif text-[15.5px] leading-relaxed text-ink/90">
+        <div className="mt-3 space-y-2.5 font-serif text-[16px] leading-[1.6] text-ink/90 sm:text-[17.5px]">
           {puzzle.instructions.map((line, idx) => (
             <p key={idx}>{line}</p>
           ))}
         </div>
 
-        <p className="mt-3 font-hand text-2xl text-burgundy">
+        <p className="mt-4 font-hand text-2xl text-burgundy">
           {puzzle.signature}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-gold-deep/20 pt-3">
-          {!solved ? (
-            <>
-              <span className="rounded-full bg-burgundy/10 px-2.5 py-1 text-[11px] font-medium tabular-nums text-burgundy">
-                Movimientos: {moves}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gold-deep/20 pt-4">
+          <div className="flex items-center gap-2 text-xs text-ink/70">
+            {solved ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-pine/10 px-3 py-1 font-medium text-pine">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Reto completado
               </span>
-              <button
-                type="button"
-                onClick={() => setShowGuide((g) => !g)}
-                className="inline-flex items-center gap-1 rounded-full border border-burgundy/25 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-burgundy transition hover:bg-burgundy hover:text-parchment"
-              >
-                <Eye className="h-3 w-3" />
-                {showGuide ? "Ocultar guía" : "Ver guía"}
-              </button>
-              <button
-                type="button"
-                onClick={handleRestart}
-                className="inline-flex items-center gap-1 rounded-full border border-burgundy/25 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-burgundy transition hover:bg-burgundy hover:text-parchment"
-              >
-                <Shuffle className="h-3 w-3" />
-                Mezclar
-              </button>
-            </>
-          ) : (
-            <button
-              type="button"
-              onClick={handleRestart}
-              className="inline-flex items-center gap-1.5 rounded-full border border-burgundy/25 bg-white/75 px-3 py-1 text-xs font-medium text-burgundy transition hover:bg-burgundy hover:text-parchment"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Jugar de nuevo
-            </button>
-          )}
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/10 px-3 py-1 font-medium text-burgundy">
+                <Puzzle className="h-3.5 w-3.5" />
+                Rompecabezas 3×3
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setPuzzleOpen(true)}
+            className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-parchment shadow-md transition hover:bg-burgundy-bright"
+          >
+            <Puzzle className="h-4 w-4" />
+            <span>{solved ? "Ver mi premio" : "Abrir rompecabezas"}</span>
+          </button>
         </div>
       </article>
 
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-gold/25 bg-pine/70 p-4 text-center backdrop-blur-md">
-        {!solved ? (
-          <>
-            <p className="mb-2.5 text-[11px] uppercase tracking-[0.18em] text-gold-light/85">
-              {selectedSlot === null
-                ? "Toca una pieza y luego otra para intercambiar"
-                : "Ahora toca la pieza con la que quieres cambiarla"}
-            </p>
-
-            <div className="relative">
-              <div className="grid h-[234px] w-[234px] grid-cols-3 grid-rows-3 gap-1 rounded-xl border border-gold/40 bg-midnight/85 p-1.5 shadow-xl sm:h-[258px] sm:w-[258px]">
-                {tiles.map((pieceIndex, slotIndex) => {
-                  const row = Math.floor(pieceIndex / 3);
-                  const col = pieceIndex % 3;
-                  const isSelected = selectedSlot === slotIndex;
-                  const isCorrect = pieceIndex === slotIndex;
-
-                  return (
-                    <button
-                      key={slotIndex}
-                      type="button"
-                      onClick={() => handleTileClick(slotIndex)}
-                      aria-label={`Pieza ${slotIndex + 1}`}
-                      style={{
-                        backgroundImage: activePuzzleBg
-                          ? `url("${activePuzzleBg}")`
-                          : undefined,
-                        backgroundSize: "300% 300%",
-                        backgroundPosition: `${col * 50}% ${row * 50}%`,
-                      }}
-                      className={`relative h-full w-full rounded-md bg-pine-light transition-transform duration-150 ${
-                        isSelected
-                          ? "z-10 scale-[0.95] ring-2 ring-gold-light shadow-[0_0_16px_rgba(242,216,167,0.75)]"
-                          : isCorrect
-                          ? "ring-1 ring-gold/45 hover:brightness-110"
-                          : "opacity-95 hover:brightness-110"
-                      }`}
-                    />
-                  );
-                })}
-              </div>
-
-              {showGuide && activePuzzleBg && (
-                <div className="mt-2.5 flex items-center justify-center gap-2">
-                  <div
-                    className="h-14 w-14 rounded-lg border border-gold/50 bg-cover bg-center shadow-md"
-                    style={{ backgroundImage: `url("${activePuzzleBg}")` }}
-                  />
-                  <span className="text-[11px] text-parchment/70">
-                    Imagen guía
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {usingFallbackPuzzle && isPreviewMode && (
-              <p className="mt-2.5 rounded bg-midnight/60 px-2.5 py-1 text-[10px] leading-snug text-gold-light/85">
-                Imagen del puzzle: guarda <code>public/memories/dia-{paddedDay}-puzzle.jpg</code> y agrégala en <code>src/data/days.ts</code>
-              </p>
-            )}
-          </>
-        ) : (
+      {/* Dedicated large Puzzle Pop-up */}
+      <AnimatePresence>
+        {puzzleOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3 }}
-            className="w-full max-w-[280px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPuzzleOpen(false)}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-5"
           >
-            {hasRewardImage ? (
-              <div className="mx-auto w-fit overflow-hidden rounded-xl border-2 border-gold/65 bg-white shadow-candle">
-                <img
-                  src={customRewardSrc}
-                  alt={puzzle.completionMessage}
-                  onError={() => setRewardImgFailed(true)}
-                  className="max-h-[245px] w-auto object-contain"
-                />
-              </div>
-            ) : (
-              <div className="rounded-xl border-2 border-gold/60 bg-gradient-to-br from-burgundy/80 via-[#38121c] to-midnight p-5 shadow-candle">
-                <Trophy className="mx-auto h-9 w-9 text-gold-light" />
-                <p className="mt-2 font-serif text-2xl font-semibold text-gold-light">
-                  +1000 Good Girl Points
-                </p>
-                {isPreviewMode && (
-                  <p className="mt-2 text-[10px] leading-snug text-parchment/75">
-                    Imagen del premio: guarda <code>public/memories/dia-{paddedDay}-premio.jpg</code> y agrégala en <code>src/data/days.ts</code>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="puzzle-popup-title"
+              className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-gold/45 bg-gradient-to-b from-[#162922] via-[#0f1a16] to-[#1d0d13] p-5 text-center shadow-2xl sm:p-6"
+            >
+              {/* Pop-up header */}
+              <div className="flex items-center justify-between border-b border-gold/20 pb-3.5">
+                <div className="text-left">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-gold-light/75">
+                    Día {dayNumber} · Juego
                   </p>
+                  <h3
+                    id="puzzle-popup-title"
+                    className="font-serif text-xl font-semibold text-parchment"
+                  >
+                    {solved ? "¡Reto completado!" : "Arma el rompecabezas"}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPuzzleOpen(false)}
+                  aria-label="Cerrar rompecabezas"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 bg-midnight/60 text-parchment/75 transition hover:border-gold/60 hover:text-gold-light"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {/* Pop-up body */}
+              <div className="mt-4 flex flex-col items-center">
+                {!solved ? (
+                  <>
+                    <p className="mb-3 text-xs text-parchment/80">
+                      {selectedSlot === null
+                        ? "Toca una pieza y luego otra para intercambiarlas"
+                        : "Ahora toca la pieza con la que quieres cambiarla"}
+                    </p>
+
+                    <div className="grid h-[290px] w-[290px] grid-cols-3 grid-rows-3 gap-1.5 rounded-2xl border border-gold/45 bg-midnight/85 p-2 shadow-2xl sm:h-[360px] sm:w-[360px]">
+                      {tiles.map((pieceIndex, slotIndex) => {
+                        const row = Math.floor(pieceIndex / 3);
+                        const col = pieceIndex % 3;
+                        const isSelected = selectedSlot === slotIndex;
+                        const isCorrect = pieceIndex === slotIndex;
+
+                        return (
+                          <button
+                            key={slotIndex}
+                            type="button"
+                            onClick={() => handleTileClick(slotIndex)}
+                            aria-label={`Pieza ${slotIndex + 1}`}
+                            style={{
+                              backgroundImage: activePuzzleBg
+                                ? `url("${activePuzzleBg}")`
+                                : undefined,
+                              backgroundSize: "300% 300%",
+                              backgroundPosition: `${col * 50}% ${row * 50}%`,
+                            }}
+                            className={`relative h-full w-full rounded-lg bg-pine-light transition-transform duration-150 ${
+                              isSelected
+                                ? "z-10 scale-[0.95] ring-2 ring-gold-light shadow-[0_0_18px_rgba(242,216,167,0.8)]"
+                                : isCorrect
+                                ? "ring-1 ring-gold/45 hover:brightness-110"
+                                : "opacity-95 hover:brightness-110"
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+
+                    {showGuide && activePuzzleBg && (
+                      <div className="mt-3 flex items-center justify-center gap-2.5 rounded-xl border border-gold/25 bg-midnight/60 px-3 py-2">
+                        <div
+                          className="h-16 w-16 rounded-lg border border-gold/50 bg-cover bg-center shadow-md"
+                          style={{ backgroundImage: `url("${activePuzzleBg}")` }}
+                        />
+                        <span className="text-xs text-parchment/75">
+                          Imagen guía completa
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Controls row */}
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                      <span className="rounded-full border border-gold/25 bg-midnight/60 px-3 py-1.5 text-xs tabular-nums text-gold-light">
+                        Movimientos: {moves}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setShowGuide((g) => !g)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-pine/70 px-3.5 py-1.5 text-xs text-parchment/85 transition hover:border-gold hover:text-gold-light"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        {showGuide ? "Ocultar guía" : "Ver guía"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleRestart}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-pine/70 px-3.5 py-1.5 text-xs text-parchment/85 transition hover:border-gold hover:text-gold-light"
+                      >
+                        <Shuffle className="h-3.5 w-3.5" />
+                        Mezclar
+                      </button>
+                    </div>
+
+                    {usingFallbackPuzzle && isPreviewMode && (
+                      <p className="mt-3 rounded bg-midnight/60 px-2.5 py-1 text-[10px] leading-snug text-gold-light/85">
+                        Imagen del puzzle: guarda{" "}
+                        <code>public/memories/dia-{paddedDay}-puzzle.jpg</code>
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                    className="w-full py-2"
+                  >
+                    {hasRewardImage ? (
+                      <div className="mx-auto w-fit overflow-hidden rounded-2xl border-2 border-gold/65 bg-white shadow-candle">
+                        <img
+                          src={customRewardSrc}
+                          alt={puzzle.completionMessage}
+                          onError={() => setRewardImgFailed(true)}
+                          className="max-h-[300px] w-auto object-contain"
+                        />
+                      </div>
+                    ) : (
+                      <div className="mx-auto max-w-xs rounded-2xl border-2 border-gold/60 bg-gradient-to-br from-burgundy/80 via-[#38121c] to-midnight p-6 shadow-candle">
+                        <Trophy className="mx-auto h-10 w-10 text-gold-light" />
+                      </div>
+                    )}
+
+                    <p className="mt-4 font-serif text-2xl font-medium text-gold-light">
+                      {puzzle.completionMessage}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={handleRestart}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-pine/70 px-4 py-2 text-xs text-parchment/85 transition hover:border-gold hover:text-gold-light"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        Jugar de nuevo
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPuzzleOpen(false)}
+                        className="rounded-full border border-gold/55 bg-gold/20 px-5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-gold-light transition hover:bg-gold/30"
+                      >
+                        Volver al sobre
+                      </button>
+                    </div>
+                  </motion.div>
                 )}
               </div>
-            )}
-
-            <p className="mt-3 font-serif text-base font-medium text-gold-light">
-              {puzzle.completionMessage}
-            </p>
+            </motion.div>
           </motion.div>
         )}
-      </div>
-    </div>
+      </AnimatePresence>
+    </>
   );
 }
