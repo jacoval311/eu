@@ -37,19 +37,21 @@ export function EnvelopeCard({
     ? "opened"
     : "crimson";
 
-  // Visual card container themes
+  // Visual card container themes (rich warm palette both sealed and unlocked)
   let surfaceClass =
-    "border-gold/20 bg-gradient-to-br from-pine/80 via-[#11201b] to-midnight/95 text-parchment/85";
+    "border-gold/30 bg-gradient-to-br from-pine/90 via-[#152822] to-[#111917] text-parchment/90 hover:border-gold/55";
 
-  if (!isUnlocked) {
-    surfaceClass =
-      "border-gold/15 bg-gradient-to-br from-[#0e1916]/90 to-[#0a100e]/95 text-parchment/55 opacity-85 hover:opacity-95";
-  } else if (isAnniversary) {
-    surfaceClass =
-      "border-gold/65 bg-gradient-to-br from-burgundy/95 via-[#43111c] to-[#1e0a10] text-parchment shadow-candle";
+  if (isAnniversary) {
+    surfaceClass = isUnlocked
+      ? "border-gold/65 bg-gradient-to-br from-burgundy/95 via-[#43111c] to-[#1e0a10] text-parchment shadow-candle"
+      : "border-gold/50 bg-gradient-to-br from-burgundy/85 via-[#3c1019] to-[#1a090e] text-parchment/90 hover:border-gold/70";
   } else if (isFinale) {
+    surfaceClass = isUnlocked
+      ? "border-gold/70 bg-gradient-to-br from-[#19332a] via-[#13241e] to-[#2e1019] text-parchment shadow-candle"
+      : "border-gold/55 bg-gradient-to-br from-[#183028] via-[#12221c] to-[#280f17] text-parchment/90 hover:border-gold/75";
+  } else if (!isUnlocked) {
     surfaceClass =
-      "border-gold/70 bg-gradient-to-br from-[#19332a] via-[#13241e] to-[#2e1019] text-parchment shadow-candle";
+      "border-gold/25 bg-gradient-to-br from-pine/85 via-[#13241f] to-[#121618] text-parchment/85 hover:border-gold/45";
   } else if (isToday && !isOpened) {
     surfaceClass =
       "border-gold/70 bg-gradient-to-br from-pine-light/95 via-pine/95 to-[#1c1417] text-parchment shadow-envelope-glow";
@@ -110,7 +112,7 @@ export function EnvelopeCard({
 
         <div className="flex flex-col items-end gap-1.5">
           {dayItem.specialBadge && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-gold-light">
+            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-gold-light">
               <Sparkles className="h-2.5 w-2.5" />
               {dayItem.specialBadge}
             </span>
@@ -171,7 +173,7 @@ export function EnvelopeCard({
             </p>
           </>
         ) : (
-          <p className="text-center text-xs italic text-parchment/45">
+          <p className="text-center text-xs italic text-parchment/65">
             Se desbloquea el {dayItem.dateLabel}
           </p>
         )}
