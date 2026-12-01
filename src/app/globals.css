@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #0b1210;
+  color: #f6eedf;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(217, 176, 108, 0.16), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 85% 20%, rgba(94, 24, 38, 0.24), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 80%, rgba(20, 38, 32, 0.55), transparent 70%),
+    linear-gradient(180deg, #0b1210 0%, #0f1b17 45%, #160d12 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Fine cream paper texture for letters */
+.parchment-surface {
+  background-color: #faf3e6;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.65), transparent 60%),
+    radial-gradient(circle at 80% 80%, rgba(217, 176, 108, 0.12), transparent 55%),
+    linear-gradient(180deg, #fcf7ed 0%, #f5ead4 100%);
+}
+
+/* Subtle gold hairline border effect */
+.gold-hairline {
+  border: 1px solid rgba(217, 176, 108, 0.28);
+}
+
+.gold-hairline-strong {
+  border: 1px solid rgba(217, 176, 108, 0.52);
+}
+
+/* Tactile envelope inner flap shadow */
+.envelope-flap-lines {
+  background-image: linear-gradient(
+      to bottom right,
+      transparent 49.3%,
+      rgba(217, 176, 108, 0.18) 49.8%,
+      rgba(217, 176, 108, 0.18) 50.2%,
+      transparent 50.7%
+    ),
+    linear-gradient(
+      to bottom left,
+      transparent 49.3%,
+      rgba(217, 176, 108, 0.18) 49.8%,
+      rgba(217, 176, 108, 0.18) 50.2%,
+      transparent 50.7%
+    );
+  background-size: 50% 100%;
+  background-position: left top, right top;
+  background-repeat: no-repeat;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1210;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 176, 108, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 176, 108, 0.5);
+}
