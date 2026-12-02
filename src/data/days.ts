@@ -49,7 +49,7 @@ export const ADVENT_DAYS: AdventDay[] = [
       title: "Sea of Love",
       artist: "Cat Power",
       provider: "youtube",
-      url: "https://www.youtube.com/watch?v=FnenuqUTHic",
+      url: "https://www.youtube.com/watch?v=CbMeAOTPJzM",
       dedication:
         "Me acordé de ti apenas escuché esta canción. Tiene justo esa calma y esa vibra bonita que siento cada vez que hablamos. Escúchala un rato hoy.",
     },
