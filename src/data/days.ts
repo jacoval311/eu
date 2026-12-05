@@ -134,17 +134,17 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 6,
     dateLabel: "6 de diciembre",
-    title: "Para una tarde fría en Chicago",
-    teaser: "Una canción tranquila para bajarle el ritmo a este domingo.",
+    title: "Algo tranquilo para tu domingo",
+    teaser: "Una canción chill de Daft Punk para acompañar el día.",
     theme: "song",
     sealIcon: "music",
     song: {
-      title: "Bloom",
-      artist: "The Paper Kites",
+      title: "Something About Us",
+      artist: "Daft Punk",
       provider: "youtube",
-      url: "https://www.youtube.com/watch?v=8inJtTG_DuU",
+      url: "https://www.youtube.com/watch?v=sOS9aOIXPEk",
       dedication:
-        "Una canción tranquila para bajarle el ritmo a este domingo frío. Ojalá te guste y te acompañe un rato hoy.",
+        "La melodía más chill del mundo para bajarle el ritmo al domingo. Ignora el primer verso literal y quédate con el mood y el 'there's something about us'.",
     },
   },
   {
