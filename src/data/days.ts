@@ -104,26 +104,8 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 5,
     dateLabel: "5 de diciembre",
-    title: "Un audio rápido",
-    teaser: "Hoy tocó cambiar el texto por un mensaje de voz.",
-    theme: "audio",
-    sealIcon: "mic",
-    media: {
-      kind: "audio",
-      // Guarda tu audio en public/media/dia-05.mp3 y escribe "/media/dia-05.mp3"
-      src: "",
-      title: "Dale play antes de seguir con tu día",
-      subtitle: "NOTA DE VOZ · DÍA 5",
-      durationHint: "0:40",
-      transcriptOrNote:
-        "Hoy quise cambiar el texto por un audio rápido. Ponte audífonos un segundo y dale play.",
-    },
-  },
-  {
-    day: 6,
-    dateLabel: "6 de diciembre",
-    title: "Pra você neste domingo",
-    teaser: "Um recado em português para o seu domingo.",
+    title: "Pra você neste sábado",
+    teaser: "Um recado em português para o seu sábado.",
     theme: "letter",
     sealIcon: "quill",
     letter: {
@@ -131,7 +113,7 @@ export const ADVENT_DAYS: AdventDay[] = [
       languageLabel: "Português",
       salutation: "Ei, Eu,",
       paragraphs: [
-        "Hoje quis te escrever em português só para desejar que você tenha um domingo bem leve e descansado aí em Chicago.",
+        "Hoje quis te escrever em português só para desejar que você tenha um sábado bem leve e descansado aí em Chicago.",
         "É muito bom poder conversar com você e compartilhar as coisas do dia a dia. Obrigado por ser sempre tão atenciosa e por ter essa energia tão linda.",
       ],
       highlightedPhrase: {
@@ -140,20 +122,20 @@ export const ADVENT_DAYS: AdventDay[] = [
       },
       translationSalutation: "Hey, Eu,",
       translationParagraphs: [
-        "Hoy quise escribirte en portugués solo para desearte que tengas un domingo muy ligero y descansado allá en Chicago.",
+        "Hoy quise escribirte en portugués solo para desearte que tengas un sábado muy ligero y descansado allá en Chicago.",
         "Es muy bueno poder conversar contigo y compartir las cosas del día a día. Gracias por ser siempre tan atenta y por tener esa energía tan linda.",
       ],
       signature: "Com carinho, Jacobo",
-      postscript: "P.D. Aproveita bem o seu domingo.",
+      postscript: "P.D. Aproveita bem o seu sábado.",
       translationSignature: "Con cariño, Jacobo",
-      translationPostscript: "P.D. Aprovecha bien tu domingo.",
+      translationPostscript: "P.D. Aprovecha bien tu sábado.",
     },
   },
   {
-    day: 7,
-    dateLabel: "7 de diciembre",
+    day: 6,
+    dateLabel: "6 de diciembre",
     title: "Para una tarde fría en Chicago",
-    teaser: "Una canción tranquila para bajarle el ritmo a este lunes.",
+    teaser: "Una canción tranquila para bajarle el ritmo a este domingo.",
     theme: "song",
     sealIcon: "music",
     song: {
@@ -162,7 +144,25 @@ export const ADVENT_DAYS: AdventDay[] = [
       provider: "youtube",
       url: "https://www.youtube.com/watch?v=8inJtTG_DuU",
       dedication:
-        "Una canción tranquila para bajarle el ritmo a este lunes frío. Ojalá te guste y te acompañe un rato hoy.",
+        "Una canción tranquila para bajarle el ritmo a este domingo frío. Ojalá te guste y te acompañe un rato hoy.",
+    },
+  },
+  {
+    day: 7,
+    dateLabel: "7 de diciembre",
+    title: "Un audio rápido",
+    teaser: "Hoy tocó cambiar el texto por un mensaje de voz.",
+    theme: "audio",
+    sealIcon: "mic",
+    media: {
+      kind: "audio",
+      // Guarda tu audio en public/media/dia-07.mp3 y escribe "/media/dia-07.mp3"
+      src: "",
+      title: "Dale play antes de seguir con tu día",
+      subtitle: "NOTA DE VOZ · DÍA 7",
+      durationHint: "0:40",
+      transcriptOrNote:
+        "Hoy quise cambiar el texto por un audio rápido. Ponte audífonos un segundo y dale play.",
     },
   },
   {
