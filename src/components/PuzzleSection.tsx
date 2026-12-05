@@ -240,7 +240,7 @@ export function PuzzleSection({
           {puzzle.salutation}
         </p>
 
-        <div className="mt-3 space-y-2.5 font-serif text-[16px] leading-[1.6] text-ink/90 sm:text-[17.5px]">
+        <div className="mt-3 space-y-2.5 font-serif text-[16px] font-medium leading-[1.62] text-[#1b100d] sm:text-[17.5px]">
           {puzzle.instructions.map((line, idx) => (
             <p key={idx}>{line}</p>
           ))}

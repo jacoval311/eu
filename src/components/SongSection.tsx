@@ -49,30 +49,38 @@ export function SongSection({ song }: SongSectionProps) {
       </p>
 
       {embedUrl ? (
-        <div className="mx-auto mt-3.5 w-full max-w-[460px] overflow-hidden rounded-xl border border-gold/20 bg-midnight/80">
-          {song.provider === "spotify" ? (
-            <iframe
-              title={`${song.title} en Spotify`}
-              src={embedUrl}
-              width="100%"
-              height="152"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              className="border-0"
-            />
-          ) : (
-            <div className="aspect-video w-full">
+        <>
+          <div className="mx-auto mt-3.5 w-full max-w-[460px] overflow-hidden rounded-xl border border-gold/20 bg-midnight/80">
+            {song.provider === "spotify" ? (
               <iframe
-                title={`${song.title} en YouTube`}
+                title={`${song.title} en Spotify`}
                 src={embedUrl}
-                className="h-full w-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
+                width="100%"
+                height="152"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                className="border-0"
               />
-            </div>
+            ) : (
+              <div className="aspect-video w-full">
+                <iframe
+                  title={`${song.title} en YouTube`}
+                  src={embedUrl}
+                  className="h-full w-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+            )}
+          </div>
+          {song.provider === "youtube" && (
+            <p className="mt-2 text-center text-[11px] text-parchment/55">
+              Si el video aparece restringido aquí, usa{" "}
+              <span className="text-gold-light/80">Abrir en YouTube</span> arriba.
+            </p>
           )}
-        </div>
+        </>
       ) : (
         <p className="mt-4 text-xs text-parchment/60">
           Usa el botón de arriba para escuchar la canción directamente en{" "}

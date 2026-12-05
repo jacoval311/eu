@@ -67,6 +67,7 @@ export function AdventCalendarApp() {
   const [selectedDay, setSelectedDay] = useState<AdventDay | null>(null);
   const [shakingDay, setShakingDay] = useState<number | null>(null);
   const [lockedNoticeDay, setLockedNoticeDay] = useState<AdventDay | null>(null);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
 
   // Default to "all" unlocked when entering preview mode
   useEffect(() => {
@@ -220,6 +221,20 @@ export function AdventCalendarApp() {
     [favoriteDays, unlockState.maxUnlockedDay]
   );
 
+  useEffect(() => {
+    if (visibleFavoritesCount === 0 && showFavoritesOnly) {
+      setShowFavoritesOnly(false);
+    }
+  }, [visibleFavoritesCount, showFavoritesOnly]);
+
+  const displayedDays = useMemo(() => {
+    if (!showFavoritesOnly) return ADVENT_DAYS;
+    return ADVENT_DAYS.filter(
+      (d) =>
+        d.day <= unlockState.maxUnlockedDay && favoriteDays.includes(d.day)
+    );
+  }, [showFavoritesOnly, unlockState.maxUnlockedDay, favoriteDays]);
+
   return (
     <div className="relative min-h-screen pb-24">
       <SnowfallCanvas enabled />
@@ -228,6 +243,8 @@ export function AdventCalendarApp() {
         unlockState={unlockState}
         openedCount={visibleOpenedCount}
         favoritesCount={visibleFavoritesCount}
+        showFavoritesOnly={showFavoritesOnly}
+        onToggleFavoritesFilter={() => setShowFavoritesOnly((v) => !v)}
         mounted={mounted}
       />
 
@@ -300,7 +317,7 @@ export function AdventCalendarApp() {
       {/* Main 24-day calendar grid */}
       <main className="relative z-20 mx-auto max-w-5xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
-          {ADVENT_DAYS.map((dayItem) => {
+          {displayedDays.map((dayItem) => {
             const isUnlocked = mounted && dayItem.day <= unlockState.maxUnlockedDay;
             const isToday = mounted && unlockState.todayDay === dayItem.day;
             const isOpened = mounted && openedDays.includes(dayItem.day);

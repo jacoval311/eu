@@ -8,6 +8,8 @@ interface HeaderHeroProps {
   unlockState: CalendarUnlockState;
   openedCount: number;
   favoritesCount: number;
+  showFavoritesOnly: boolean;
+  onToggleFavoritesFilter: () => void;
   mounted: boolean;
 }
 
@@ -28,6 +30,8 @@ export function HeaderHero({
   unlockState,
   openedCount,
   favoritesCount,
+  showFavoritesOnly,
+  onToggleFavoritesFilter,
   mounted,
 }: HeaderHeroProps) {
   const progressPercent = Math.round(
@@ -53,10 +57,22 @@ export function HeaderHero({
         </div>
 
         {favoritesCount > 0 && (
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-burgundy-bright/40 bg-burgundy/40 px-3 py-1.5 text-xs text-parchment/90">
+          <button
+            type="button"
+            onClick={onToggleFavoritesFilter}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs transition ${
+              showFavoritesOnly
+                ? "border-gold bg-gold/25 font-medium text-gold-light"
+                : "border-burgundy-bright/45 bg-burgundy/45 text-parchment/90 hover:border-gold/60 hover:text-gold-light"
+            }`}
+          >
             <Heart className="h-3.5 w-3.5 fill-gold text-gold" />
-            <span className="tabular-nums">{favoritesCount}</span>
-          </div>
+            <span>
+              {showFavoritesOnly
+                ? "Mostrando favoritos · Ver todos"
+                : `Favoritos (${favoritesCount})`}
+            </span>
+          </button>
         )}
       </div>
 

@@ -28,6 +28,19 @@ export const metadata: Metadata = {
   title: "24 Días para Eukarys · Calendario de Adviento",
   description:
     "Un calendario de adviento virtual del 1 al 24 de diciembre lleno de cartas, recuerdos, música y sorpresas para Eukarys.",
+  openGraph: {
+    title: "24 Días para Eukarys · Calendario de Adviento",
+    description:
+      "Veinticuatro sobres sellados sincronizados con la hora de Chicago, hechos con cariño para ti.",
+    type: "website",
+    locale: "es_CO",
+  },
+  twitter: {
+    card: "summary",
+    title: "24 Días para Eukarys · Calendario de Adviento",
+    description:
+      "Veinticuatro sobres sellados sincronizados con la hora de Chicago.",
+  },
   icons: {
     icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>",
   },

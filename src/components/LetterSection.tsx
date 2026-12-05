@@ -71,7 +71,7 @@ export function LetterSection({ letter, dateLabel }: LetterSectionProps) {
             <Languages className="h-3.5 w-3.5" />
             {letter.languageLabel}
           </span>
-          <span className="text-xs text-ink/55">{dateLabel}</span>
+          <span className="text-xs font-medium text-ink/75">{dateLabel}</span>
         </div>
 
         {hasTranslation && (
@@ -101,26 +101,26 @@ export function LetterSection({ letter, dateLabel }: LetterSectionProps) {
             {activeSalutation}
           </p>
 
-          <div className="mt-3 space-y-2.5 font-serif text-[15.5px] leading-[1.58] text-ink/90 sm:text-[17px]">
+          <div className="mt-3 space-y-2.5 font-serif text-[16px] font-medium leading-[1.62] text-[#1b100d] sm:text-[17.5px]">
             {activeParagraphs.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
           </div>
 
           {activeHighlight && (
-            <div className="mt-4 rounded-xl border border-gold-deep/30 bg-parchment-deep/65 px-4 py-2.5 text-center">
-              <p className="font-serif text-base italic text-burgundy sm:text-[17px]">
+            <div className="mt-4 rounded-xl border border-gold-deep/45 bg-[#efe0c4]/85 px-4 py-2.5 text-center">
+              <p className="font-serif text-base font-medium italic text-[#4a101d] sm:text-[17px]">
                 &ldquo;{activeHighlight}&rdquo;
               </p>
             </div>
           )}
 
-          <footer className="mt-4 border-t border-gold-deep/20 pt-3">
+          <footer className="mt-4 border-t border-gold-deep/25 pt-3">
             <p className="font-hand text-2xl text-burgundy">
               {activeSignature}
             </p>
             {activePostscript && (
-              <p className="mt-1 text-xs italic text-ink/65">
+              <p className="mt-1 text-xs font-medium italic text-[#3b2620]">
                 {activePostscript}
               </p>
             )}
