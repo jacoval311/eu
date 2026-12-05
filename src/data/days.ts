@@ -104,8 +104,8 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 5,
     dateLabel: "5 de diciembre",
-    title: "Pra você neste sábado",
-    teaser: "Um recado em português para o seu sábado.",
+    title: "Pra você hoje",
+    teaser: "Um recado em português para o seu dia.",
     theme: "letter",
     sealIcon: "quill",
     letter: {
@@ -113,7 +113,7 @@ export const ADVENT_DAYS: AdventDay[] = [
       languageLabel: "Português",
       salutation: "Ei, Eu,",
       paragraphs: [
-        "Hoje quis te escrever em português só para desejar que você tenha um sábado bem leve e descansado aí em Chicago.",
+        "Hoje quis te escrever em português só para desejar que você tenha um dia bem leve e tranquilo aí em Chicago.",
         "É muito bom poder conversar com você e compartilhar as coisas do dia a dia. Obrigado por ser sempre tão atenciosa e por ter essa energia tão linda.",
       ],
       highlightedPhrase: {
@@ -122,13 +122,13 @@ export const ADVENT_DAYS: AdventDay[] = [
       },
       translationSalutation: "Hey, Eu,",
       translationParagraphs: [
-        "Hoy quise escribirte en portugués solo para desearte que tengas un sábado muy ligero y descansado allá en Chicago.",
+        "Hoy quise escribirte en portugués solo para desearte que tengas un día muy ligero y tranquilo allá en Chicago.",
         "Es muy bueno poder conversar contigo y compartir las cosas del día a día. Gracias por ser siempre tan atenta y por tener esa energía tan linda.",
       ],
       signature: "Com carinho, Jacobo",
-      postscript: "P.D. Aproveita bem o seu sábado.",
+      postscript: "P.D. Aproveita bem o seu dia.",
       translationSignature: "Con cariño, Jacobo",
-      translationPostscript: "P.D. Aprovecha bien tu sábado.",
+      translationPostscript: "P.D. Aprovecha bien tu día.",
     },
   },
   {
