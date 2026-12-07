@@ -156,8 +156,8 @@ export const ADVENT_DAYS: AdventDay[] = [
     sealIcon: "mic",
     media: {
       kind: "audio",
-      // Audio del Día 7 guardado en public/media/dia-07.ogg
-      src: "/media/dia-07.ogg",
+      // Audio del Día 7 guardado en public/media/dia-07.mp3
+      src: "/media/dia-07.mp3",
       title: "Dale play antes de seguir con tu día",
       subtitle: "NOTA DE VOZ · DÍA 7",
       durationHint: "1:24",
