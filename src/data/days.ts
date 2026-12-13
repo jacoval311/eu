@@ -285,9 +285,9 @@ export const ADVENT_DAYS: AdventDay[] = [
     sealIcon: "music",
     song: {
       title: "Onde Anda Você",
-      artist: "Tiago Nacarato",
+      artist: "Vinícius de Moraes & Toquinho",
       provider: "youtube",
-      url: "https://www.youtube.com/watch?v=xDE1LotmAqY",
+      url: "https://www.youtube.com/watch?v=Gb5sbORA62w",
       dedication:
         "Para acompañar este domingo tranquilo con algo en portugués. Tiene una vibra súper cálida y relajada, de esas canciones que dan ganas de dejar sonando de fondo todo el día.",
     },
