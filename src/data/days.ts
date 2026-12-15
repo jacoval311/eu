@@ -325,42 +325,42 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 15,
     dateLabel: "15 de diciembre",
-    title: "Antes de dormir",
-    teaser: "Un audio corto para cerrar el martes con calma.",
-    theme: "audio",
-    sealIcon: "mic",
-    media: {
-      kind: "audio",
-      // Guarda tu audio en public/media/dia-15.mp3 y escribe "/media/dia-15.mp3"
-      src: "",
-      title: "Para cuando ya te vayas a acostar",
-      subtitle: "NOTA DE VOZ · BUENAS NOCHES",
-      durationHint: "0:40",
-      transcriptOrNote:
-        "Guarda este audio para escucharlo cuando ya estés lista para dormir. Dale play un segundo antes de apagar todo.",
-    },
-  },
-  {
-    day: 16,
-    dateLabel: "16 de diciembre",
     title: "De mis caminatas por acá",
     teaser: "Una foto de mis salidas a caminar por estos lados.",
     theme: "polaroid",
     sealIcon: "camera",
     polaroid: {
-      heading: "EN RUTA · DÍA 16",
+      heading: "EN RUTA · DÍA 15",
       photos: [
         {
-          // Guarda tu foto en public/memories/dia-16.jpg y escribe "/memories/dia-16.jpg"
+          // Foto guardada en public/memories/dia-16.jpg
           imageSrc: "/memories/dia-16.jpg",
           caption: "Un respiro en el sendero",
-          dateLabel: "16 de diciembre",
+          dateLabel: "15 de diciembre",
           location: "Caldas, Colombia",
           fallbackMood: "snow",
         },
       ],
       story:
         "Sabes que me encanta salir a caminar y perderme un rato por estos lados. Esta foto es de una de esas salidas, te la dejo por acá para compartirte un poco de lo que hago por aquí.",
+    },
+  },
+  {
+    day: 16,
+    dateLabel: "16 de diciembre",
+    title: "Antes de dormir",
+    teaser: "Un audio corto para cerrar el día con calma.",
+    theme: "audio",
+    sealIcon: "mic",
+    media: {
+      kind: "audio",
+      // Guarda tu audio en public/media/dia-16.mp3 y escribe "/media/dia-16.mp3"
+      src: "",
+      title: "Para cuando ya te vayas a acostar",
+      subtitle: "NOTA DE VOZ · BUENAS NOCHES",
+      durationHint: "0:40",
+      transcriptOrNote:
+        "Guarda este audio para escucharlo cuando ya estés lista para dormir. Dale play un segundo antes de apagar todo.",
     },
   },
   {
