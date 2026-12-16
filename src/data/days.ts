@@ -354,13 +354,13 @@ export const ADVENT_DAYS: AdventDay[] = [
     sealIcon: "mic",
     media: {
       kind: "audio",
-      // Guarda tu audio en public/media/dia-16.mp3 y escribe "/media/dia-16.mp3"
-      src: "",
-      title: "Para cuando ya te vayas a acostar",
-      subtitle: "NOTA DE VOZ · BUENAS NOCHES",
-      durationHint: "0:40",
+      // Audio del Día 16 guardado en public/media/dia-16.mp3
+      src: "/media/dia-16.mp3",
+      title: "Para el momento del día que quieras",
+      subtitle: "NOTA DE VOZ · DÍA 16",
+      durationHint: "1:31",
       transcriptOrNote:
-        "Guarda este audio para escucharlo cuando ya estés lista para dormir. Dale play un segundo antes de apagar todo.",
+        "Ponte audífonos un momento y dale play cuando estés lista para escucharlo.",
     },
   },
   {
