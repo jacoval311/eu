@@ -366,8 +366,8 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 17,
     dateLabel: "17 de diciembre",
-    title: "Reta final de dezembro",
-    teaser: "Falta uma semana para o Natal.",
+    title: "O quanto eu gosto do que a gente tem",
+    teaser: "Uma semana pro Natal e algumas coisas que eu queria te dizer.",
     theme: "letter",
     sealIcon: "heart",
     letter: {
@@ -375,21 +375,24 @@ export const ADVENT_DAYS: AdventDay[] = [
       languageLabel: "Português",
       salutation: "Ei, Eu,",
       paragraphs: [
-        "Já falta só uma semana para o Natal e o mês passou voando por aqui.",
-        "Sei que a gente está longe agora, mas o que eu mais gosto é saber que sempre podemos contar um com o outro, seja para comemorar algo bom, desabafar depois de um dia pesado ou só jogar conversa fora. É muito bom ter você comigo.",
+        "Já falta só uma semana para o Natal, e parando para pensar em tudo o que já compartilhamos neste mês, percebi como o tempo voa quando a companhia é boa.",
+        "O que eu mais gosto em nós dois é a leveza de poder ser quem a gente é, sem filtro nenhum. Poder te contar desde algo importante até a maior bobagem do meu dia, sabendo que você sempre está ali com esse seu jeito atencioso e tão seu, faz toda a diferença.",
+        "Gosto muito da sua energia, da sua criatividade e da forma tranquila com que você deixa a minha rotina mais bonita. Daqui a três dias já é dia 20, e eu só fico ainda mais feliz por ter você comigo.",
       ],
       highlightedPhrase: {
-        original:
-          "Não importa a distância, você sempre pode contar comigo.",
-        meaning: "No importa la distancia, siempre puedes contar conmigo.",
+        original: "Com você, até os dias comuns ficam muito melhores.",
+        meaning: "Contigo, hasta los días comunes se vuelven mucho mejores.",
       },
       translationSalutation: "Hey, Eu,",
       translationParagraphs: [
-        "Ya falta solo una semana para Navidad y el mes pasó volando por aquí.",
-        "Sé que estamos lejos ahora, pero lo que más me gusta es saber que siempre podemos contar el uno con el otro, ya sea para celebrar algo bueno, desahogarnos después de un día pesado o simplemente hablar bobadas. Es muy bueno tenerte conmigo.",
+        "Ya falta solo una semana para Navidad, y parando a pensar en todo lo que ya compartimos este mes, me doy cuenta de cómo vuela el tiempo cuando la compañía es buena.",
+        "Lo que más me gusta de nosotros dos es la tranquilidad de poder ser quienes somos, sin filtros. Poder contarte desde algo importante hasta la mayor bobada de mi día, sabiendo que siempre estás ahí con esa forma tan atenta y tan tuya, hace toda la diferencia.",
+        "Me gusta muchísimo tu energía, tu creatividad y la forma tan serena con la que haces más bonita mi rutina. En tres días ya es 20, y no puedo estar más feliz de tenerte conmigo.",
       ],
-      signature: "Com carinho, Jacobo",
-      translationSignature: "Con cariño, Jacobo",
+      signature: "Com muito carinho, Jacobo",
+      postscript: "P.D. Obrigado por fazer parte dos meus dias assim.",
+      translationSignature: "Con mucho cariño, Jacobo",
+      translationPostscript: "P.D. Gracias por hacer parte de mis días así.",
     },
   },
   {
