@@ -433,37 +433,36 @@ export const ADVENT_DAYS: AdventDay[] = [
   {
     day: 20,
     dateLabel: "20 de diciembre",
-    title: "Feliz mes, Eu",
-    teaser: "Hoy es 20 · Carta, foto y canción para celebrar otro mes.",
+    title: "Lo que eres en mis días",
+    teaser: "Nuestro primer 20 · Carta, foto y canción.",
     theme: "anniversary",
     sealIcon: "crown",
-    specialBadge: "20 · Nuestro Mes",
+    specialBadge: "20 · Nuestro Primer Mes",
     letter: {
       language: "es",
       languageLabel: "Español · Português",
-      salutation: "Hola, Eu,",
+      salutation: "Querida Eu,",
       paragraphs: [
-        "Hoy es 20 de diciembre y cumplimos otro mes juntos. Quise armar este sobre un poco más completo que los demás para celebrarlo contigo, aprovechando también que ya entramos en la última semana antes de Navidad.",
-        "Me gusta mucho lo bien que fluye todo entre nosotros, desde las llamadas largas hasta las bobadas que hablamos cualquier día de la semana. Gracias por ser tan buena compañía y por estar siempre ahí.",
-        "E você sabe: mesmo de longe, é muito bom ter você comigo todos os dias. Feliz mês, Eu!",
+        "Si alguien me preguntara cómo se siente este mes contigo, creo que no hablaría de fechas ni de horas, sino de esa sensación tranquila de llegar a un lugar donde uno puede respirar hondo y soltar el peso del día. En eso te has convertido para mí.",
+        "Tienes una forma muy particular de iluminar lo cotidiano sin siquiera intentarlo. Basta un mensaje tuyo en medio de la rutina, tu risa al otro lado del teléfono o esa mirada tuya cuando estás contando algo que te apasiona, para que un día cualquiera cambie de color por completo.",
+        "Admiro muchísimo la fuerza silenciosa con la que sacas adelante tus metas, la sensibilidad con la que ves el mundo y ese corazón tan bonito que tienes, incluso cuando estás cansada. Me encanta conocerte poco a poco y descubrir que siempre hay algo nuevo en ti que me termina gustando más.",
+        "Hoy celebramos nuestro primer 20, y aunque apenas estemos empezando y nos queden mil cosas por vivir, me quedo con la certeza de que caminar este pedazo de la vida contigo es de las mejores cosas que me están pasando. Feliz mês, minha linda. Te quero muito.",
       ],
       highlightedPhrase: {
-        original:
-          "Feliz mes, Eu. Qué bueno seguir sumando momentos contigo.",
-        meaning:
-          "Feliz mes, Eu. Qué bueno seguir sumando momentos contigo.",
+        original: "Eres esa calma bonita que no sabía que estaba buscando.",
+        meaning: "Eres esa calma bonita que no sabía que estaba buscando.",
       },
       signature: "Con cariño, Jacobo",
       postscript:
-        "P.D. Desliza hacia abajo, hoy dejé un par de cosas más por acá.",
+        "P.D. Abajo dejé una foto y una canción para cerrar nuestro primer 20.",
     },
     polaroid: {
-      heading: "UN RECUERDO DE NUESTRO 20",
+      heading: "UN RECUERDO DE NUESTRO PRIMER 20",
       photos: [
         {
           // Guarda tu foto en public/memories/dia-20.jpg y escribe "/memories/dia-20.jpg"
           imageSrc: "/memories/dia-20.jpg",
-          caption: "20 de diciembre · Feliz mes",
+          caption: "20 de diciembre · Nuestro primer mes",
           dateLabel: "Nuestro Mes",
           location: "Manizales, Colombia",
           fallbackMood: "heart",
