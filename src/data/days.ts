@@ -472,12 +472,12 @@ export const ADVENT_DAYS: AdventDay[] = [
         "Para acompañar la carta de hoy, te dejo esta foto de por acá. Siempre me gusta compartirte un pedacito de mi semana.",
     },
     song: {
-      title: "Chemtrails Over The Country Club",
-      artist: "Lana Del Rey",
+      title: "My Kind of Woman",
+      artist: "Mac DeMarco",
       provider: "youtube",
-      url: "https://www.youtube.com/watch?v=5okhEqd5t_w",
+      url: "https://www.youtube.com/watch?v=_R3B2Xr8kwQ",
       dedication:
-        "Para cerrar este combo de domingo con una de Lana que siempre queda perfecta para escuchar tranquila en la tarde.",
+        "Para cerrar nuestro primer 20 con algo bien chill de Mac DeMarco. Me encanta esta canción para dedicártela hoy.",
     },
   },
   {
