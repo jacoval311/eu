@@ -101,20 +101,20 @@ export function EnvelopeCard({
 
       {/* Top metadata row */}
       <div className="relative z-10 flex items-start justify-between gap-2">
-        <div>
+        <div className="shrink-0">
           <span className="block font-serif text-3xl font-semibold leading-none tracking-tight text-gold-light sm:text-4xl">
             {paddedDay}
           </span>
-          <span className="mt-1 block text-[11px] uppercase tracking-[0.16em] text-parchment/55">
+          <span className="mt-1 block whitespace-nowrap text-[11px] uppercase tracking-[0.16em] text-parchment/55">
             {dayItem.day} dic
           </span>
         </div>
 
         <div className="flex min-w-0 flex-col items-end gap-1.5">
           {dayItem.specialBadge && (
-            <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-gold/50 bg-gold/15 px-2 py-0.5 text-[9.5px] font-medium uppercase tracking-[0.1em] text-gold-light">
+            <span className="inline-flex items-center gap-1 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-right text-[9.5px] font-medium uppercase leading-tight tracking-[0.1em] text-gold-light">
               <Sparkles className="h-2.5 w-2.5 shrink-0" />
-              <span className="truncate">{dayItem.specialBadge}</span>
+              <span>{dayItem.specialBadge}</span>
             </span>
           )}
 
