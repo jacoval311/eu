@@ -110,11 +110,11 @@ export function EnvelopeCard({
           </span>
         </div>
 
-        <div className="flex flex-col items-end gap-1.5">
+        <div className="flex min-w-0 flex-col items-end gap-1.5">
           {dayItem.specialBadge && (
-            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-gold-light">
-              <Sparkles className="h-2.5 w-2.5" />
-              {dayItem.specialBadge}
+            <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-gold/50 bg-gold/15 px-2 py-0.5 text-[9.5px] font-medium uppercase tracking-[0.1em] text-gold-light">
+              <Sparkles className="h-2.5 w-2.5 shrink-0" />
+              <span className="truncate">{dayItem.specialBadge}</span>
             </span>
           )}
 

@@ -437,7 +437,7 @@ export const ADVENT_DAYS: AdventDay[] = [
     teaser: "Nuestro primer 20 · Carta, foto y canción.",
     theme: "anniversary",
     sealIcon: "crown",
-    specialBadge: "20 · Nuestro Primer Mes",
+    specialBadge: "Nuestro Primer Mes",
     letter: {
       language: "es",
       languageLabel: "Español · Português",
