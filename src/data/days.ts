@@ -543,18 +543,20 @@ export const ADVENT_DAYS: AdventDay[] = [
     day: 23,
     dateLabel: "23 de diciembre",
     title: "La víspera del 24",
-    teaser: "Un audio rápido y un clásico decembrino de por acá.",
-    theme: "audio",
-    sealIcon: "mic",
-    media: {
-      kind: "audio",
-      // Guarda tu audio en public/media/dia-23.mp3 y escribe "/media/dia-23.mp3"
-      src: "",
-      title: "Ya casi es Nochebuena",
-      subtitle: "NOTA DE VOZ · DÍA 23",
-      durationHint: "0:35",
-      transcriptOrNote:
-        "Estamos a un día de terminar el calendario. Dale play a este audio corto y luego escucha la canción de abajo para ponerle algo de diciembre colombiano a tu día.",
+    teaser: "Una nota de víspera y un clásico decembrino de por acá.",
+    theme: "letter",
+    sealIcon: "music",
+    letter: {
+      language: "es",
+      languageLabel: "Español",
+      salutation: "Hola, Eu,",
+      paragraphs: [
+        "Feliz 23 de diciembre. Ya mañana cerramos este calendario y entramos oficialmente en Nochebuena, así que antes de llegar al último sobre quería pasar a saludarte con calma.",
+        "Ojalá estés pasando un muy buen día, disfrutando el ambiente de estas fechas sin afán y rodeada de cosas bonitas. Gracias por abrir estos sobres conmigo durante todo el mes y por hacer que cada detalle haya valido tanto la pena.",
+        "Abajo te dejé una canción bien típica de diciembre aquí en Colombia para que la escuches un rato y le pongas algo de sabor decembrino de por acá a tu día.",
+      ],
+      signature: "Un abrazo grande, Jacobo",
+      postscript: "P.D. Nos vemos mañana en el último sobre.",
     },
     song: {
       title: "Cariñito",
