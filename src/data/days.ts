@@ -607,16 +607,6 @@ export const ADVENT_DAYS: AdventDay[] = [
       story:
         "Brindo por este cierre de año, por tu sonrisa y por todo lo bueno que se viene para nosotros.",
     },
-    media: {
-      kind: "video",
-      // Guarda tu video final en public/media/dia-24.mp4 y escribe "/media/dia-24.mp4"
-      src: "",
-      title: "Un saludo de Nochebuena",
-      subtitle: "MENSAJE FINAL DEL 24 DE DICIEMBRE",
-      durationHint: "0:55",
-      transcriptOrNote:
-        "Un video corto para desearte una muy feliz Navidad y cerrar este calendario como se debe.",
-    },
     song: {
       title: "It's Beginning To Look A Lot Like Christmas",
       artist: "Michael Bublé",
