@@ -571,24 +571,28 @@ export const ADVENT_DAYS: AdventDay[] = [
     day: 24,
     dateLabel: "24 de diciembre",
     title: "Feliz Nochebuena, Eu",
-    teaser: "Llegamos al último sobre del calendario.",
+    teaser: "El último sobre · Un recuerdo para toda la vida.",
     theme: "finale",
     sealIcon: "sparkles",
     specialBadge: "24 · Nochebuena",
     letter: {
       language: "es",
       languageLabel: "Español · Português",
-      salutation: "Hola, Eu,",
+      salutation: "Querida Eu,",
       paragraphs: [
-        "Llegamos al 24 de diciembre y con esto cerramos estos 24 sobres que fui armando para ti durante todo el mes.",
-        "Ojalá esta Nochebuena la pases súper tranquilo por allá en Chicago, rodeada de buena compañía y disfrutando mucho la noche. Gracias por cada llamada, cada risa y por hacer que compartir contigo sea tan bacano y tan natural.",
-        "Feliz Natal, Eu! Que seja uma noite muito especial para você.",
+        "Llegamos al sobre 24, y parece que fue ayer cuando estábamos esperando que el reloj de Chicago marcara las doce para abrir el primero. No te niego que me da un poquito de nostalgia despedir este calendario que fuimos abriendo día a día durante todo diciembre.",
+        "Me gusta pensar que las cosas que de verdad importan se construyen así: sin afán, en los detalles pequeños, en las llamadas de cualquier noche y en las ganas sinceras de sacarle una sonrisa al otro. Tú tienes esa magia tan tuya de hacer que todo se sienta más cálido y más bonito con solo estar presente.",
+        "Detrás de estos veinticuatro días no hay solo cartas, fotos o canciones; hay pedacitos reales de lo que siento por ti. Por eso quería cerrar el año dejándote algo que no se pierda con el tiempo, una cápsula pequeña de nuestro primer mes y nuestra primera Navidad.",
+        "Ojalá este calendario se quede guardado como uno de esos recuerdos que nos duren toda la vida —para volver a abrirlo hoy, el próximo año o cuando quieras— y sonreír recordando nuestro primer diciembre juntos. Hoy termina esta cuenta regresiva, pero lo nuestro apenas está empezando.",
+        "Disfruta muchísimo esta Nochebuena, abraza fuerte a los tuyos y brinda también por nosotros. Feliz Natal, minha linda. Te quero muito.",
       ],
       highlightedPhrase: {
-        original: "Feliz Navidad, Eu. Qué bueno cerrar el año contigo.",
-        meaning: "Feliz Navidad, Eu. Qué bueno cerrar el año contigo.",
+        original:
+          "Los sobres terminan hoy, pero ojalá este recuerdo nos dure toda la vida.",
+        meaning:
+          "Los sobres terminan hoy, pero ojalá este recuerdo nos dure toda la vida.",
       },
-      signature: "Con mucho cariño, Jacobo",
+      signature: "Con todo mi cariño, Jacobo",
       postscript:
         "P.D. Le hablé de ti a las estrellas, y se pusieron celosas al saber que, para mí, tú brillas más que ellas.",
     },
